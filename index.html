@@ -39,10 +39,11 @@
   /* ── شريط الأقسام ───────────────────────────────── */
   .nav{position:sticky;top:0;z-index:50;background:rgba(242,235,223,.94);
        -webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
-  .nav-in{max-width:1060px;margin:0 auto;display:flex;gap:8px;overflow-x:auto;
-          padding:10px 14px;scrollbar-width:none}
+  .nav-in{max-width:1060px;margin:0 auto;display:flex;flex-wrap:wrap;justify-content:center;
+          gap:8px;padding:10px 14px}
   @media(min-width:820px){ .nav-in{justify-content:center;padding:12px 24px} }
-  .nav-in::-webkit-scrollbar{display:none}
+  @media(max-width:479px){ .nav a{padding:9px 11px;font-size:12px;letter-spacing:0} .nav-in{gap:6px;padding:9px 10px} }
+  @media(min-width:560px){ .nav-in{flex-wrap:nowrap} }
   .nav a{flex:0 0 auto;text-decoration:none;font:700 13px/1.6 var(--disp);color:var(--ink);
          background:#FBF6EC;border:1px solid var(--line);padding:10px 15px;border-radius:999px;
          transition:background .2s,color .2s}
@@ -72,7 +73,7 @@
   .hero-meta{display:flex;flex-wrap:wrap;gap:7px;margin-top:15px}
   .hero-meta span{font-size:12px;padding:5px 11px;border-radius:999px;
                   background:rgba(255,255,255,.13);border:1px solid rgba(255,255,255,.2)}
-  .btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;text-decoration:none;
+  .btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;text-decoration:none;white-space:nowrap;
        font:700 14.5px/1 var(--disp);border-radius:14px;padding:14px 20px;border:1px solid transparent}
   .btn svg{width:18px;height:18px;fill:currentColor;flex:0 0 auto}
   .btn-cream{background:var(--on-accent);color:var(--accent);margin-top:18px}
@@ -140,13 +141,15 @@
   .bar .t{flex:1 1 auto;min-width:0;font-size:11.5px;line-height:1.4;color:var(--muted)}
   .bar .t b{display:block;font:700 14px/1.4 var(--disp);color:var(--ink);
             white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-  .bar .btn{padding:12px 16px;font-size:13px;background:var(--accent);color:var(--on-accent)}
+  .bar .btn{padding:12px 14px;font-size:13px;background:var(--accent);color:var(--on-accent);
+            white-space:nowrap;flex:0 0 auto}
+  .bar .t{max-width:44%}
   footer{padding:10px 4px 24px;font-size:11px;line-height:1.7;color:var(--muted);text-align:center}
   @media (prefers-reduced-motion:reduce){ html{scroll-behavior:auto} }
 </style>
 </head>
 <body style="--accent:#7A3E12;--on-accent:#FFF4E3">
-<nav class="nav"><div class="nav-in"><a href="#s1">وافل</a><a href="#s2">فريسكا</a><a href="#s3">العرض</a><a href="#contact">تواصل</a><a class="plus" href="https://www.facebook.com/people/%D9%88%D8%A7%D9%81%D9%84-%D8%A7%D9%84%D8%A7%D8%B3%D9%83%D9%86%D8%AF%D8%B1%D8%A7%D9%86%D9%8A/61564042503002" target="_blank" rel="noopener" aria-label="كلّمنا على فيسبوك">+</a></div></nav>
+<nav class="nav"><div class="nav-in"><a href="#s1">وافل</a><a href="#s2">فريسكا</a><a href="#s3">العرض</a><a href="#contact">تواصل</a></div></nav>
 <div class="wrap">
   <header class="hero">
     <div class="hero-photo"><img src="img/hero.jpg" alt="وافل الاسكندراني"><span class="ill-tag">صورة توضيحية</span></div>
